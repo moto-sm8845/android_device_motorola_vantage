@@ -6,4 +6,10 @@
 <resources>
     <!-- The radius of the enrollment progress bar, in dp -->
     <integer name="config_udfpsEnrollProgressBar">65</integer>
+
+    <!-- The number of vibration intensity levels supported by the device. -->
+    <integer name="config_vibration_supported_intensity_levels">3</integer>
+
+    <!-- Face HAL (biometrics-face-hal) owns front camera and renders enrollment preview -->
+    <bool name="config_face_enroll_hal_owns_camera">true</bool>
 </resources>
