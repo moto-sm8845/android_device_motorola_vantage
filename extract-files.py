@@ -43,12 +43,8 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 blob_fixups: blob_fixups_user_type = {
-    (
-        'vendor/bin/hw/vendor.qti.camera.provider-service_64',
-        'vendor/lib64/camx.provider-impl.so',
-    ): blob_fixup()
-        .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
     # Built against the older camera AIDL generations (offlinecamera V2, which
+
     # reexports camera.device-V2, and allocator V1); the in-tree camx/gralloc
     # stack builds camera.device-V3 and allocator-V2, and both audio/camera
     # graphs must not carry two versions of the same aidl_interface.
