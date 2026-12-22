@@ -442,7 +442,10 @@ vendor/etc/thp/goodix_config.cfg
 vendor/etc/thp/goodix_firmware.bin
 vendor/etc/thp/odm_tsc_cfg.ini
 vendor/etc/thp/thp_cfg_9916.bin
+vendor/lib64/libgdix_afe.so
+vendor/lib64/libgdix_tsa_vantage.so
 vendor/lib64/libgdix_tsc.so
+vendor/lib64/libgdix_tsd.so
 
 vendor/lib64/libarcsoft_pic_trace.so
 vendor/lib64/libarcsoftofflinedescriptors.so
