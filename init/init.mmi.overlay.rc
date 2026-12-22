@@ -45,8 +45,10 @@ on boot
 
     # Goodix THP: the driver only queues raw frames on /dev/thp, so the
     # userspace daemon has to be fed its firmware and config from /data.
-    mkdir /data/vendor/touchscreen 0770 system system
-    mkdir /data/vendor/touchscreen/fw 0770 system system
+    mkdir /data/vendor/touchscreen 0750 system system
+    chown system system /data/vendor/touchscreen
+    mkdir /data/vendor/touchscreen/fw 0750 system system
+    mkdir /data/vendor/touchscreen/logs 0750 system system
     copy /vendor/etc/thp/goodix_config.cfg /data/vendor/touchscreen/fw/goodix_config.cfg
     copy /vendor/etc/thp/goodix_firmware.bin /data/vendor/touchscreen/fw/goodix_firmware.bin
     copy /vendor/etc/thp/thp_cfg_9916.bin /data/vendor/touchscreen/fw/thp_cfg_9916.bin
