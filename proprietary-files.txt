@@ -446,6 +446,14 @@ vendor/lib64/libgdix_tsa_vantage.so
 vendor/lib64/libgdix_tsc.so
 vendor/lib64/libgdix_tsd.so
 
+# Recovery touch: odm_tsc reads its config and firmware from
+# /data/vendor/touchscreen/fw, which is not mounted in recovery, so ship the
+# four files in the recovery ramdisk at that path.
+vendor/etc/thp/goodix_config.cfg:recovery/root/data/vendor/touchscreen/fw/goodix_config.cfg
+vendor/etc/thp/goodix_firmware.bin:recovery/root/data/vendor/touchscreen/fw/goodix_firmware.bin
+vendor/etc/thp/odm_tsc_cfg.ini:recovery/root/data/vendor/touchscreen/fw/odm_tsc_cfg.ini
+vendor/etc/thp/thp_cfg_9916.bin:recovery/root/data/vendor/touchscreen/fw/thp_cfg_9916.bin
+
 vendor/lib64/libarcsoft_pic_trace.so
 vendor/lib64/libarcsoftofflinedescriptors.so
 vendor/lib64/hw/camera.qcom.core.so

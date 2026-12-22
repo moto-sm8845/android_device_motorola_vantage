@@ -38,7 +38,8 @@ $(call add-product-dex-preopt-module-config,MotoSignatureApp,disable)
 
 # Init
 PRODUCT_PACKAGES += \
-    init.mmi.overlay.rc
+    init.mmi.overlay.rc \
+    init.recovery.vantage.rc
 
 # NFC
 PRODUCT_PACKAGES += \
