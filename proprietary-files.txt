@@ -329,8 +329,6 @@ vendor/etc/init/qfp-daemon.rc
 vendor/etc/vintf/manifest/qfp-daemon.xml
 vendor/lib64/libqfp-service.so
 
-vendor/lib64/vendor.qti.hardware.fingerprint@1.0.so
-
 # Display panel
 vendor/bin/hw/com.motorola.hardware.display.panel-service
 vendor/etc/init/com.motorola.hardware.display.panel-service.rc
@@ -388,6 +386,7 @@ vendor/etc/sensors/als_comp_config.xml
 vendor/etc/sensors/als_comp_tf_small_boe_dc0.config
 vendor/etc/sensors/als_comp_tf_small_boe_dc1.config
 vendor/etc/sensors/config/bmp5_0.json
+vendor/etc/sensors/config/json.lst
 vendor/etc/sensors/config/mot_camgest.json
 vendor/etc/sensors/config/mot_chopchop.json
 vendor/etc/sensors/config/mot_ftm.json
