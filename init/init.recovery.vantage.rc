@@ -1,0 +1,29 @@
+# Goodix THP touch in recovery.
+#
+# goodix_brl_thp.ko only queues raw frames on /dev/thp; every input event is
+# injected by odm_tsc through /dev/input_agent. The vendor init scripts that
+# start it in Android live in /vendor/etc/init/hw, which recovery does not
+# parse, so define and start the daemon here. The configs are shipped in the
+# recovery ramdisk at /data/vendor/touchscreen/fw by proprietary-files.txt.
+
+on boot
+    mkdir /data/vendor/touchscreen 0750 system system
+    mkdir /data/vendor/touchscreen/fw 0750 system system
+    mkdir /data/vendor/touchscreen/logs 0750 system system
+    chown system system /data/vendor/touchscreen /data/vendor/touchscreen/fw /data/vendor/touchscreen/logs
+    chmod 0750 /data/vendor/touchscreen /data/vendor/touchscreen/fw /data/vendor/touchscreen/logs
+    chown system system /data/vendor/touchscreen/fw/goodix_config.cfg
+    chmod 0640 /data/vendor/touchscreen/fw/goodix_config.cfg
+    chown system system /data/vendor/touchscreen/fw/goodix_firmware.bin
+    chmod 0640 /data/vendor/touchscreen/fw/goodix_firmware.bin
+    chown system system /data/vendor/touchscreen/fw/odm_tsc_cfg.ini
+    chmod 0640 /data/vendor/touchscreen/fw/odm_tsc_cfg.ini
+    chown system system /data/vendor/touchscreen/fw/thp_cfg_9916.bin
+    chmod 0640 /data/vendor/touchscreen/fw/thp_cfg_9916.bin
+    start odm_tsc
+
+service odm_tsc /vendor/bin/odm_tsc
+    class core
+    user system
+    group system
+    capabilities SYS_NICE

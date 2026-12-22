@@ -1,12 +1,4 @@
-on fs
-    #zram wb
-    mount_all /vendor/etc/fstab.qcom.zram --early
-
 on early-boot
-    # Add for goodix fingerprint
-    chown system system /dev/goodix_fp
-    chmod 0664 /dev/goodix_fp
-
     chown system system /mnt/vendor/persist/sensors/als_comp_multi_cal_raw
     chmod 0664 /mnt/vendor/persist/sensors/als_comp_multi_cal_raw
     write /sys/kernel/mm/lru_gen/enabled Y
@@ -15,11 +7,38 @@ on post-fs-data
     mkdir /data/vendor/gf_data 0770 system system
     mkdir /mnt/vendor/persist/goodix 0770 system system
 
+    # The Tetras face HAL's data dirs predate the rule that labels them
+    # face_vendor_data_file, and the mkdir in its own rc leaves an existing dir
+    # alone, so relabel whatever an upgrade still has as vendor_data_file.
+    restorecon_recursive /data/vendor/.face
+    restorecon_recursive /data/vendor/tetras_data
+
     # Create directory for wireless charge test in factory
     mkdir /data/vendor/wlc 0775 vendor_tcmd system
 
     # Add for after-sales ois gyro cal
     mkdir /mnt/vendor/persist/camera/gyro_compat 0770 vendor_tcmd camera
+
+    # Goodix THP: the driver only queues raw frames on /dev/thp, so the
+    # userspace daemon has to be fed its firmware and config from /data.
+    # Copy them before `on boot` so odm_tsc (class core) finds them when
+    # init.rc runs class_start core.
+    mkdir /data/vendor/touchscreen 0750 system system
+    chown system system /data/vendor/touchscreen
+    mkdir /data/vendor/touchscreen/fw 0750 system system
+    mkdir /data/vendor/touchscreen/logs 0750 system system
+    copy /vendor/etc/thp/goodix_config.cfg /data/vendor/touchscreen/fw/goodix_config.cfg
+    copy /vendor/etc/thp/goodix_firmware.bin /data/vendor/touchscreen/fw/goodix_firmware.bin
+    copy /vendor/etc/thp/thp_cfg_9916.bin /data/vendor/touchscreen/fw/thp_cfg_9916.bin
+    copy /vendor/etc/thp/odm_tsc_cfg.ini /data/vendor/touchscreen/fw/odm_tsc_cfg.ini
+    chmod 0640 /data/vendor/touchscreen/fw/goodix_config.cfg
+    chown system system /data/vendor/touchscreen/fw/goodix_config.cfg
+    chmod 0640 /data/vendor/touchscreen/fw/goodix_firmware.bin
+    chown system system /data/vendor/touchscreen/fw/goodix_firmware.bin
+    chmod 0640 /data/vendor/touchscreen/fw/thp_cfg_9916.bin
+    chown system system /data/vendor/touchscreen/fw/thp_cfg_9916.bin
+    chmod 0640 /data/vendor/touchscreen/fw/odm_tsc_cfg.ini
+    chown system system /data/vendor/touchscreen/fw/odm_tsc_cfg.ini
 
 on boot
     # allow TCMD to access cci for OIS test
@@ -69,21 +88,29 @@ service vendor.mmi-cap-sh /vendor/bin/init.mmi.cap.sh
     user root
     oneshot
 
+service odm_tsc /vendor/bin/odm_tsc
+    class core
+    user system
+    group system
+    capabilities SYS_NICE
+
 on property:sys.boot_completed=1
     start vendor.capsense_reset
+    start odm_tsc
     #change adsp pmic test command file access permission
-    chown vendor_tcmd system /sys/devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:mmi,qti-glink-charger/tcmd
-    chown vendor_tcmd system /sys/devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:mmi,qti-glink-charger/force_pmic_icl
-    chown vendor_tcmd system /sys/devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:mmi,qti-glink-charger/force_usb_suspend
-    chown vendor_tcmd system /sys/devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:mmi,qti-glink-charger/force_wls_en
-    chown vendor_tcmd system /sys/devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:mmi,qti-glink-charger/force_wls_curr_max
-    chown vendor_tcmd system /sys/devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:mmi,qti-glink-charger/force_wls_volt_max
-    chmod 0660 /sys/devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:mmi,qti-glink-charger/tcmd
-    chmod 0660 /sys/devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:mmi,qti-glink-charger/force_pmic_icl
-    chmod 0660 /sys/devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:mmi,qti-glink-charger/force_usb_suspend
-    chmod 0660 /sys/devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:mmi,qti-glink-charger/force_wls_en
-    chmod 0660 /sys/devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:mmi,qti-glink-charger/force_wls_curr_max
-    chmod 0660 /sys/devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:mmi,qti-glink-charger/force_wls_volt_max
+    chown vendor_tcmd system /sys/devices/platform/soc/soc:pmic-glink/soc:pmic-glink:mmi,qti-glink-charger/tcmd
+    chown vendor_tcmd system /sys/devices/platform/soc/soc:pmic-glink/soc:pmic-glink:mmi,qti-glink-charger/force_pmic_icl
+    chown vendor_tcmd system /sys/devices/platform/soc/soc:pmic-glink/soc:pmic-glink:mmi,qti-glink-charger/force_usb_suspend
+    chown vendor_tcmd system /sys/devices/platform/soc/soc:pmic-glink/soc:pmic-glink:mmi,qti-glink-charger/force_wls_en
+    chown vendor_tcmd system /sys/devices/platform/soc/soc:pmic-glink/soc:pmic-glink:mmi,qti-glink-charger/force_wls_curr_max
+    chown vendor_tcmd system /sys/devices/platform/soc/soc:pmic-glink/soc:pmic-glink:mmi,qti-glink-charger/force_wls_volt_max
+    chmod 0660 /sys/devices/platform/soc/soc:pmic-glink/soc:pmic-glink:mmi,qti-glink-charger/tcmd
+    chmod 0660 /sys/devices/platform/soc/soc:pmic-glink/soc:pmic-glink:mmi,qti-glink-charger/force_pmic_icl
+    chmod 0660 /sys/devices/platform/soc/soc:pmic-glink/soc:pmic-glink:mmi,qti-glink-charger/force_usb_suspend
+    chmod 0660 /sys/devices/platform/soc/soc:pmic-glink/soc:pmic-glink:mmi,qti-glink-charger/force_wls_en
+    chmod 0660 /sys/devices/platform/soc/soc:pmic-glink/soc:pmic-glink:mmi,qti-glink-charger/force_wls_curr_max
+    chmod 0660 /sys/devices/platform/soc/soc:pmic-glink/soc:pmic-glink:mmi,qti-glink-charger/force_wls_volt_max
+
 
     # Set adaptive charging perms for HAL
     chown system system /sys/module/qpnp_adaptive_charge/parameters/upper_limit
@@ -99,16 +126,16 @@ on property:sys.boot_completed=1
 
 #Override fwpath string when wpa_supplicant server was killed
 on property:vendor.wifi.station=true
-    write /sys/module/kiwi_v2/parameters/sar_sta enabled
+    write /sys/module/qca_cld3_peach_v2/parameters/sar_sta enabled
 
 on property:vendor.wifi.station=false
-    write /sys/module/kiwi_v2/parameters/sar_sta disabled
+    write /sys/module/qca_cld3_peach_v2/parameters/sar_sta disabled
 
 on property:vendor.wifi.tethering=false
-    write /sys/module/kiwi_v2/parameters/sar_mhs disabled
+    write /sys/module/qca_cld3_peach_v2/parameters/sar_mhs disabled
 
 on property:vendor.wifi.tethering=true
-    write /sys/module/kiwi_v2/parameters/sar_mhs enabled
+    write /sys/module/qca_cld3_peach_v2/parameters/sar_mhs enabled
 
 on property:ro.carrier=tmo
     setprop persist.vendor.audio.use_case.extend tmo
@@ -130,23 +157,3 @@ on property:vendor.usb.headset_reset=0
     wait /sys/bus/platform/devices/${ro.boot.usb.dwc3_msm:-a600000.ssusb}/headset_reset_delay 2
     write /sys/bus/platform/devices/${ro.boot.usb.dwc3_msm:-a600000.ssusb}/mode host
 
-service nqnfcinfo /vendor/bin/nqnfcinfo
-    class late_start
-    group nfc
-    user system
-    oneshot
-
-on property:vendor.qti.nfc.chipid=0xca
-    setprop persist.vendor.nfc.config_file_name libnfc-PN560_38_4MHZ.conf
-    start vendor.nfc_hal_service
-
-on property:vendor.qti.nfc.chipid=0xc1
-    setprop persist.vendor.nfc.config_file_name libnfc-SN220_38_4MHZ_UICC.conf
-    start vendor.nfc_hal_service
-
-service vendor.nfc_hal_service /vendor/bin/hw/android.hardware.nfc-service.nxp
-    override
-    class early_hal
-    user nfc
-    group nfc drmrpc system
-    disabled
