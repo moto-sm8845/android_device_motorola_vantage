@@ -53,6 +53,11 @@ blob_fixups: blob_fixups_user_type = {
         .remove_needed('android.hardware.graphics.allocator-V1-ndk.so'),
     'vendor/lib64/camera/components/com.qti.node.dewarp.so': blob_fixup()
         .remove_needed('android.hardware.graphics.allocator-V1-ndk.so'),
+    # The stock blob carries a versioned soname (libgdix_tsa_VC0.88.01.08.so)
+    # that does not match its file name, and libgdix_tsc.so dlopens it by the
+    # name built from ro.vendor.touch.tsa_name. Rename the soname to match.
+    'vendor/lib64/libgdix_tsa_vantage.so': blob_fixup()
+        .fix_soname(),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
