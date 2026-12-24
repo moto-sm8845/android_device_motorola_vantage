@@ -278,4 +278,8 @@
 
     <!-- Whether to enable fp unlock when screen turns off on udfps devices -->
     <bool name="config_screen_off_udfps_enabled">true</bool>
+
+    <!-- The stable device width and height in pixels. -->
+    <integer name="config_stableDeviceDisplayWidth">1264</integer>
+    <integer name="config_stableDeviceDisplayHeight">2780</integer>
 </resources>

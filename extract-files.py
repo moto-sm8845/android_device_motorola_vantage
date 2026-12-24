@@ -65,6 +65,15 @@ blob_fixups: blob_fixups_user_type = {
     # The provider does not ship the postprocess library or its manifest.
     'vendor/etc/init/vendor.qti.camera.provider-service_64.rc': blob_fixup()
         .regex_replace(r'\n[ \t]*interface aidl com\.motorola\.hardware\.camera\.postprocess\.IPostProcService/default', ''),
+    # Stock camera blobs were built against Android 16's libtinyxml2
+    # (sizeof(XMLDocument) == 776); Android 17's libtinyxml2 11.0 grew
+    # XMLDocument to 880 bytes and overflows their heap/stack allocations.
+    (
+        'vendor/lib64/camera/components/com.qti.node.fd.so',
+        'vendor/lib64/hw/camera.qcom.core.so',
+        'vendor/lib64/libcamxdumpinforecorder.so',
+    ): blob_fixup()
+        .replace_needed('libtinyxml2.so', 'libtinyxml2-v36.so'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
