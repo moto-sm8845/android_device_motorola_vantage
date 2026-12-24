@@ -7,23 +7,22 @@
 # recovery ramdisk at /data/vendor/touchscreen/fw by proprietary-files.txt.
 
 on boot
-    mkdir /data/vendor/touchscreen 0750 system system
-    mkdir /data/vendor/touchscreen/fw 0750 system system
-    mkdir /data/vendor/touchscreen/logs 0750 system system
-    chown system system /data/vendor/touchscreen /data/vendor/touchscreen/fw /data/vendor/touchscreen/logs
-    chmod 0750 /data/vendor/touchscreen /data/vendor/touchscreen/fw /data/vendor/touchscreen/logs
-    chown system system /data/vendor/touchscreen/fw/goodix_config.cfg
+    # odm_tsc hardcodes dlopen("/vendor/lib64/libgdix_*.so"), while
+    # recovery_available prebuilts install into /system/{bin,lib64}.
+    symlink /system/lib64 /vendor/lib64
+    setprop ro.vendor.touch.tsa_name gdix_tsa_vantage
+    mkdir /data/vendor/touchscreen 0750 root root
+    mkdir /data/vendor/touchscreen/fw 0750 root root
+    mkdir /data/vendor/touchscreen/logs 0750 root root
     chmod 0640 /data/vendor/touchscreen/fw/goodix_config.cfg
-    chown system system /data/vendor/touchscreen/fw/goodix_firmware.bin
     chmod 0640 /data/vendor/touchscreen/fw/goodix_firmware.bin
-    chown system system /data/vendor/touchscreen/fw/odm_tsc_cfg.ini
     chmod 0640 /data/vendor/touchscreen/fw/odm_tsc_cfg.ini
-    chown system system /data/vendor/touchscreen/fw/thp_cfg_9916.bin
     chmod 0640 /data/vendor/touchscreen/fw/thp_cfg_9916.bin
     start odm_tsc
 
-service odm_tsc /vendor/bin/odm_tsc
+service odm_tsc /system/bin/odm_tsc
     class core
-    user system
-    group system
+    user root
+    group root
+    seclabel u:r:recovery:s0
     capabilities SYS_NICE
