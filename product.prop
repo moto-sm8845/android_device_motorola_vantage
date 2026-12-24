@@ -4,5 +4,8 @@ esim.enable_esim_system_ui_by_default=true
 # Google
 ro.opa.device_model_id=motorola-vantage
 
+# RKP
+remote_provisioning.strongbox.rkp_only=1
+
 # SKU specific properties
 import /product/etc/hardware.sku.${ro.boot.hardware.sku}.prop

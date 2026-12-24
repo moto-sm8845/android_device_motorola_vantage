@@ -431,19 +431,24 @@ vendor/etc/thermal-engine-vantage.conf
 vendor/etc/thermal-engine.conf
 
 
+# StrongBox (Thales eSE)
+vendor/bin/init.qti.ese.strongbox.sh
+vendor/etc/init/init.qti.ese.strongbox.rc
+vendor/etc/permissions/android.hardware.strongbox_keystore.xml
+
 # Touch processing
 # goodix_brl_thp.ko only pushes raw frames to /dev/thp; every input_report_abs
 # and BTN_TOUCH call lives behind /dev/input_agent, which only odm_tsc opens.
 # Without the daemon and its library the panel produces no input at all.
-vendor/bin/odm_tsc
+vendor/bin/odm_tsc;RECOVERY_AVAILABLE
 vendor/etc/thp/goodix_config.cfg
 vendor/etc/thp/goodix_firmware.bin
 vendor/etc/thp/odm_tsc_cfg.ini
 vendor/etc/thp/thp_cfg_9916.bin
-vendor/lib64/libgdix_afe.so
-vendor/lib64/libgdix_tsa_vantage.so
-vendor/lib64/libgdix_tsc.so
-vendor/lib64/libgdix_tsd.so
+vendor/lib64/libgdix_afe.so;RECOVERY_AVAILABLE
+vendor/lib64/libgdix_tsa_vantage.so;RECOVERY_AVAILABLE
+vendor/lib64/libgdix_tsc.so;RECOVERY_AVAILABLE
+vendor/lib64/libgdix_tsd.so;RECOVERY_AVAILABLE
 
 # Recovery touch: odm_tsc reads its config and firmware from
 # /data/vendor/touchscreen/fw, which is not mounted in recovery, so ship the

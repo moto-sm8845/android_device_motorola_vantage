@@ -70,6 +70,14 @@ PRODUCT_PACKAGES += \
 
 $(call soong_config_set,lineage_powershare,powershare_path,/sys/class/power_supply/wireless/device/tx_mode)
 
+# StrongBox KeyMint & Weaver (Thales eSE, built from vendor/st/opensource/keymaster)
+PRODUCT_PACKAGES += \
+    android.hardware.security.keymint-service.strongbox-thales \
+    android.hardware.security.keymint-service.strongbox-thales-st.xml \
+    android.hardware.security.sharedsecret-service.strongbox-thales-st.xml \
+    android.hardware.weaver-service.thales \
+    android.hardware.weaver-service.thales-st.xml
+
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += $(LOCAL_PATH)
 
