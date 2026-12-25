@@ -1,0 +1,13 @@
+on boot
+    setprop ro.vendor.touch.tsa_name gdix_tsa_vantage
+    mkdir /data/vendor/touchscreen 0750 root root
+    mkdir /data/vendor/touchscreen/fw 0750 root root
+    mkdir /data/vendor/touchscreen/logs 0750 root root
+    start odm_tsc
+
+service odm_tsc /system/bin/odm_tsc
+    class core
+    user root
+    group root
+    seclabel u:r:recovery:s0
+    capabilities SYS_NICE
