@@ -58,6 +58,8 @@ blob_fixups: blob_fixups_user_type = {
     # name built from ro.vendor.touch.tsa_name. Rename the soname to match.
     'vendor/lib64/libgdix_tsa_vantage.so': blob_fixup()
         .fix_soname(),
+    'vendor/lib64/libSnpeHtpV81CalculatorStub.so': blob_fixup()
+        .fix_soname(),
     # The service blob is patched to link offlinecamera-V3-ndk above, so the
     # VINTF fragment must declare V3 instead of the stock V2.
     'vendor/etc/vintf/manifest/vendor.qti.camera.offlinecamera-impl.xml': blob_fixup()

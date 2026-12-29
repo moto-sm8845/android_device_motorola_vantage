@@ -6,13 +6,18 @@ vendor.audio.max.temp=60.0
 vendor.audio.min.dr=5.8,5.6
 vendor.audio.min.temp=20.0
 
-# Bluetooth
-persist.vendor.qcom.bluetooth.soc=peach
-vendor.qcom.bluetooth.soc=peach
-
 # Camera
-persist.vendor.camera.physical.num=4
+persist.vendor.camera.physical.num=6
 ro.camera.enableCamera1MaxZsl=1
+
+# Display & Sensors
+ro.vendor.display.sensortype=2
+persist.vendor.sensors.mot_tap=true
+ro.vendor.sensors.front_light_compensate=true
+ro.vendor.sensors.led_interfere_rear_light=true
+
+# Fingerprint (QFP ultrasonic)
+persist.vendor.qfp=true
 
 # Touch
 # libgdix_tsc.so builds the TSA library name from this property, so it has to
