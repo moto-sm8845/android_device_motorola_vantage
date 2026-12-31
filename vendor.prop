@@ -2,9 +2,9 @@
 persist.vendor.audio.speaker.stereo=true
 ro.vendor.audio.audio_zoom.channels=3
 vendor.audio.hac_on=false
-vendor.audio.max.dr=7.2,7.0
+vendor.audio.max.dr=6.9,7.3
 vendor.audio.max.temp=60.0
-vendor.audio.min.dr=5.8,5.6
+vendor.audio.min.dr=5.1,5.3
 vendor.audio.min.temp=20.0
 
 # Camera

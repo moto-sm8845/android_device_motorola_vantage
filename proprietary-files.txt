@@ -14,6 +14,7 @@ vendor/etc/aualgo/aualgo_spk_satc.conf
 vendor/etc/audio/sku_alor/mixer_paths_alor_qrd.xml
 vendor/etc/audio/sku_alor/resourcemanager_alor_qrd.xml
 vendor/etc/audio_policy_volumes.xml
+vendor/etc/usecaseKvManager.xml
 vendor/firmware/tfa98xx.cnt
 
 # Camera
