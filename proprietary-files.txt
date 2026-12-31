@@ -9,6 +9,8 @@ vendor/etc/acdbdata/alor_qrd/QRD_workspaceFileXml.qwsp
 # Audio - configs & TFA98xx speaker amp firmware
 vendor/etc/aualgo/ainr_tfv2.dat
 vendor/etc/aualgo/aualgo_arp.conf
+vendor/etc/aualgo/aualgo_comp_aca.conf
+vendor/etc/aualgo/aualgo_spk_satc.conf
 vendor/etc/audio/sku_alor/mixer_paths_alor_qrd.xml
 vendor/etc/audio/sku_alor/resourcemanager_alor_qrd.xml
 vendor/etc/audio_policy_volumes.xml

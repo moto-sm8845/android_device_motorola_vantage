@@ -1,5 +1,6 @@
 # Audio
 persist.vendor.audio.speaker.stereo=true
+ro.vendor.audio.audio_zoom.channels=3
 vendor.audio.hac_on=false
 vendor.audio.max.dr=7.2,7.0
 vendor.audio.max.temp=60.0
