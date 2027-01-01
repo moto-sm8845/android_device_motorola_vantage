@@ -13,7 +13,6 @@ ro.camera.enableCamera1MaxZsl=1
 
 # Display & Sensors
 ro.vendor.display.sensortype=2
-persist.vendor.sensors.mot_tap=true
 ro.vendor.sensors.front_light_compensate=true
 ro.vendor.sensors.led_interfere_rear_light=true
 
