@@ -56,6 +56,16 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace(r'<version>2</version>', '<version>3</version>'),
     'vendor/etc/init/vendor.qti.camera.provider-service_64.rc': blob_fixup()
         .regex_replace(r'\n[ \t]*interface aidl com\.motorola\.hardware\.camera\.postprocess\.IPostProcService/default', ''),
+    'vendor/etc/public.libraries.txt': blob_fixup()
+        .regex_replace(
+            r'(?:libiqi_bridge|libportrait_repair_qnn|libarcsoft_turbo_hdr_raw|libarcsoft_turbo_hdr_raw_portrait|libarcsoft_turbo_fusion_raw_super_night|libarcsoft_turbo_fusion_raw_portrait_super_night|libarcsoft_tf_sr|libarcsoft_turbo_motion_capture_raw|libarcsoft_stellartrack|libarcsoft_tf_portrait_distortion_correction|libhyperzoom\.arcsoft|libarcsoft_dualcam_refocus_image|libarcsoft_dualcam_refocus_preview|libarcsoft_dualcam_refocus_image_8845|libarcsoft_dualcam_refocus_preview_8845)\.so\n',
+            '',
+        ),
+    'vendor/lib64/libpostprocclient.moto.so': blob_fixup()
+        .replace_needed('vendor.qti.hardware.camera.offlinecamera-V2-ndk.so', 'vendor.qti.hardware.camera.offlinecamera-V3-ndk.so')
+        .replace_needed('android.hardware.camera.device-V2-ndk.so', 'android.hardware.camera.device-V3-ndk.so')
+        .replace_needed('android.hardware.camera.metadata-V2-ndk.so', 'android.hardware.camera.metadata-V3-ndk.so')
+        .replace_needed('android.hardware.graphics.common-V6-ndk.so', 'android.hardware.graphics.common-V7-ndk.so'),
     (
         'vendor/lib64/camera/components/com.qti.node.fd.so',
         'vendor/lib64/hw/camera.qcom.core.so',

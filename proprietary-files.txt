@@ -16,8 +16,14 @@ vendor/etc/audio/sku_alor/resourcemanager_alor_qrd.xml
 vendor/etc/audio_policy_volumes.xml
 vendor/etc/usecaseKvManager.xml
 vendor/firmware/tfa98xx.cnt
+vendor/lib64/libar-pal.so
+vendor/lib64/libdev_speaker.so
+vendor/lib64/libtfa_utils.so
 
 # Camera
+vendor/etc/public.libraries.txt
+vendor/lib64/libenginepostproc.moto.so
+vendor/lib64/libpostprocclient.moto.so
 vendor/bin/hw/vendor.qti.camera.provider-service_64
 vendor/etc/init/vendor.qti.camera.provider-service_64.rc
 vendor/etc/vintf/manifest/vendor.qti.camera.aon-impl.xml

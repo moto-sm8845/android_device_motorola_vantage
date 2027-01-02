@@ -95,6 +95,10 @@ service odm_tsc /vendor/bin/odm_tsc
     group system
     capabilities SYS_NICE
 
+service vendor.mot_vsync_psd /vendor/bin/mot_vsync_psd
+    class late_start
+    user system
+
 on property:sys.boot_completed=1
     start vendor.capsense_reset
     start odm_tsc
